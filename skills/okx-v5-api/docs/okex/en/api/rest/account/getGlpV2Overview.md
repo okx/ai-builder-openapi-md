@@ -1,7 +1,6 @@
 ---
 site: okex
 lang: en
-name: GET / Get GLP v2 overview
 method: GET
 path: /api/v5/users/glp/v2/overview
 module: users
@@ -10,15 +9,20 @@ ws: wss://ws.okx.com
 supported: true
 ---
 
-### GET / Get GLP v2 overview
+<a id="trading-account-rest-api-get-get-glp-v2-overview"></a>
+<a id="trading-account-rest-api-get-glp-v2-overview"></a>
 
-Retrieve active GLP enrollments, current tiers, estimated tiers, tier requirements, and week-to-date performance for the authenticated account. A sub-account API key retrieves the master account's GLP data.
+#### Get GLP v2 overview
 
-#### Rate Limit: 5 requests per 2 seconds
-#### Rate limit rule: User ID
-#### Permission: Read
+Retrieve active GLP-A / GLP-B enrollments, current tiers, estimated next tiers, tier requirements, and week-to-date performance for the authenticated account. A sub-account API key retrieves the master account's data.
 
-#### HTTP Request
+Weekly assessment: upgrades take effect on Tuesday 00:00 (UTC+8) and downgrades on Wednesday 00:00 (UTC+8). `gracePeriodEndTime` is the earliest time a downgrade can take effect.
+
+##### Rate Limit: 5 requests per 2 seconds
+##### Rate limit rule: User ID
+##### Permission: Read
+
+##### HTTP Request
 
 `GET /api/v5/users/glp/v2/overview`
 
@@ -28,7 +32,7 @@ Retrieve active GLP enrollments, current tiers, estimated tiers, tier requiremen
 GET /api/v5/users/glp/v2/overview
 ```
 
-#### Request Parameters
+##### Request Parameters
 
 No request parameters.
 
@@ -81,7 +85,7 @@ No request parameters.
 }
 ```
 
-#### Response Parameters
+##### Response Parameters
 
 | **Parameter** | **Type** | **Description** |
 | :------------ | :------- | :-------------- |
@@ -96,7 +100,7 @@ No request parameters.
 | > gracePeriodEndTime | String | Earliest date on which a downgrade can take effect. Unix timestamp in milliseconds. Empty string when not applicable. |
 | > requirement | Array of objects | Market-share thresholds for GLP tiers. |
 | >> tier | String | GLP tier name. |
-| >> share | String | Required market share as a decimal fraction. `"0.007"` = 0.7%. `null` when unavailable. |
+| >> share | String | Required market share as a decimal fraction. GLP-A thresholds are unadjusted share; GLP-B Spot / Perpetual thresholds are adjusted share. `"0.007"` = 0.7%. `null` when unavailable. |
 | > performance | Array of objects | Week-to-date performance by trading date. |
 | >> date | String | Trading date. Unix timestamp in milliseconds. |
 | >> assessPeriod | String | Assessment period containing this trading date.<br>`PREVIOUS`<br>`CURRENT` |

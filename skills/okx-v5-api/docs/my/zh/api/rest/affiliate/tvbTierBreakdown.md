@@ -35,11 +35,14 @@ GET /api/v5/affiliate/tvb/tier-breakdown?periodType=last_30d
 | end        | String   | 条件必填     | 自定义统计窗口结束时间，Unix时间戳的毫秒数格式。当 `periodType=custom` 时必填，需与 `begin` 同时传入。包含端点。用于自定义窗口——`periodType=custom`，或省略 `periodType` 且同时传入 `begin` 与 `end`。 |
 
 当 `periodType=custom` 时，需同时传 `begin` 和 `end`，仅传一个会返回 `50014`。<br>
-其他 `periodType` 值使用服务端预设窗口，与之同时传入的 `begin` / `end` 将被忽略。<br>
-当省略 `periodType` 时：若同时传入 `begin` 和 `end`，则回退为 `custom`；否则为 `total`。<br>
-自定义窗口（`end − begin`）须在 1 到 90 天之间。<br>
-`begin` 不得早于 180 天前——仅提供最近 180 天的数据。<br>
-`multiplier`、`ccy` 与 `uTime` 不受统计窗口影响——无论 `periodType` 为何，它们都反映当前配置 / 数据快照。
+其他 `periodType` 值使用服务端预设窗口；显式传入非 `custom` 的 `periodType` 时若同时传入 `begin` 或 `end`，将作为参数错误被拒绝。<br>
+当省略 `periodType` 时：同时传入 `begin` 和 `end` 按 `custom` 处理，两者都不传按 `total` 处理；仅传入一个返回 `50014`。<br>
+自定义窗口要求 `begin` 不晚于 `end`，两者可以相等；跨度不得超过 90 天，且 `begin` 不得早于 180 天前。超过跨度或回溯限制时返回 `50076`。<br>
+`multiplier`、`ccy` 与 `uTime` 不受统计窗口影响——无论 `periodType` 为何，它们都反映当前值或最新数据更新时间。
+
+传入上表未列出的请求参数将作为参数错误被拒绝。
+
+调用方不可见的指标字段返回 `""`；可见的零值仍返回零值字符串。
 
 > 返回结果
 

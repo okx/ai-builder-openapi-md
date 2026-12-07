@@ -1,7 +1,6 @@
 ---
 site: okex
 lang: zh
-name: 获取 GLP 当日表现
 method: GET
 path: /api/v5/users/glp/todayperformance
 module: users
@@ -10,14 +9,18 @@ ws: wss://ws.okx.com
 supported: true
 ---
 
-### 获取 GLP 当日表现 [trading-account-rest-api-get-glp-today-performance]
+<a id="trading-account-rest-api-get-glp-today-performance"></a>
+
+#### 获取 GLP 当日表现 [overview-global-liquidity-program-deprecated-get-glp-today-performance]
+
+**Deprecated（已弃用）。** 本接口返回旧版 GLP 月度考核结果，不再维护。数据仅覆盖 2026 年 9 月之前的考核。当前 GLP-A / GLP-B 周度考核结果请使用获取 GLP v2 概览 / 考核详情 / 历史绩效接口。
 
 获取当前账户在所有已加入 GLP 业务线（Spot / Perp / Expiry & Nitro）的当日和月度累计（MTD）表现快照。无需请求参数，账户由 API key 自动解析。仅已加入且在有效期的 GLP 做市商账户可调用；子账户解析到其 master account。
 
-#### 限速：5次/2s
-#### 限速规则：User ID
+##### 限速：5次/2s
+##### 限速规则：User ID
 
-#### HTTP请求
+##### HTTP请求
 
 `GET /api/v5/users/glp/todayperformance`
 
@@ -27,7 +30,7 @@ supported: true
 GET /api/v5/users/glp/todayperformance
 ```
 
-#### 请求参数
+##### 请求参数
 
 无。账户由登录态自动解析。
 
@@ -89,7 +92,7 @@ GET /api/v5/users/glp/todayperformance
 }
 ```
 
-#### 返回参数
+##### 返回参数
 
 | **参数名** | **类型** | **描述** |
 | :--------- | :------- | :------- |

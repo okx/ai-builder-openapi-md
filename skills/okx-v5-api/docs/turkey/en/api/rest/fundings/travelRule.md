@@ -88,8 +88,6 @@ None. User identity is resolved from API key authentication.
 | amt       | String | Deposit amount                                                                 |
 | ts        | String | Data generation time. Unix timestamp in milliseconds, e.g. `1714564800000`    |
 
----
-
 ### Unlock Travel Rule deposit
 
 Submit originator identity information to unlock a deposit locked under the Travel Rule. If the deposit has already been unlocked, returns success without re-processing.

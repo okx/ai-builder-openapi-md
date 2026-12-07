@@ -30,12 +30,11 @@ GET /api/v5/affiliate/invitee/list?page=1&kycStatus=verified
 
 | **参数名**           | **类型** | **是否必须** | **描述** |
 | :----------------- | :------- | :---------- | :------- |
-| page               | String   | 否          | 1 起始的页码，非数字回退为 `1`。默认为 `1`。 |
-| limit              | String   | 否          | 每页数量，限定在 `[1, 100]`。默认为 `100`。 |
+| page               | String   | 否          | 从 1 开始的页码。默认为 `1`。空值、非数字或小于 `1` 的值均按 `1` 处理。 |
+| limit              | String   | 否          | 每页数量。默认为 `100`，最大为 `1000`。<br>数值大于 `1000` 时将作为参数错误被拒绝。非数字值回退为默认值，小于 `1` 的值按 `1` 处理。 |
 | periodType         | String   | 否          | 统计窗口。<br>`last_7d`<br>`last_30d`<br>`this_month`<br>`last_month`<br>`total`<br>`today`<br>`this_week`<br>`custom`：自定义窗口，需配合 `begin` 与 `end` 使用。 |
 | begin              | String   | 条件必填     | 自定义统计窗口起始时间，Unix时间戳的毫秒数格式。当 `periodType=custom` 时必填，需与 `end` 同时传入。包含端点。 |
 | end                | String   | 条件必填     | 自定义统计窗口结束时间，Unix时间戳的毫秒数格式。当 `periodType=custom` 时必填，需与 `begin` 同时传入。包含端点。 |
-| keyword            | String   | 否          | 按直客 UID 或渠道名搜索。 |
 | commissionCategory | String   | 否          | 返佣计算类别。<br>`SPOT`<br>`DERIVATIVE`<br>根据监管要求，来自 EEA 地区 OKX 用户的衍生品交易不适用返佣。来自符合资格地区的现货和衍生品交易返佣仍完全适用。 |
 | orderBy            | String   | 否          | 排序字段。<br>`cTime`<br>`depAmt`<br>`vol`<br>`fee`<br>`rebate`<br>默认为 `cTime` |
 | orderDir           | String   | 否          | 排序方向。<br>`asc`<br>`desc`<br>默认为 `desc` |
@@ -46,7 +45,9 @@ GET /api/v5/affiliate/invitee/list?page=1&kycStatus=verified
 | joinTimeEnd        | String   | 条件必填     | 按 `joinTime`（返佣关系建立时间）过滤的上界，Unix时间戳的毫秒数格式。包含端点。当 `joinTimeBegin` 传入时必填，两者需同时传入。与 `periodType` / `begin` / `end` 统计窗口相互独立。 |
 
 当 `periodType=custom` 时，需同时传 `begin` 和 `end`，仅传一个会返回 `50014`。<br>
-其他 `periodType` 值使用服务端预设窗口，与之同时传入的 `begin` / `end` 将被忽略。`begin` 与 `end` 区间不得超过 90 天，`begin` 不得早于当前时间 180 天前。
+其他 `periodType` 值使用服务端预设窗口；显式传入非 `custom` 的 `periodType` 时若同时传入 `begin` 或 `end`，将作为参数错误被拒绝。`begin` 与 `end` 区间不得超过 90 天，`begin` 不得早于当前时间 180 天前。
+
+传入上表未列出的请求参数将作为参数错误被拒绝。如需查询指定直客，请使用 `uid`。
 
 `joinTimeBegin` 与 `joinTimeEnd` 需同时传入或都不传。`joinTimeBegin` 等于 `joinTimeEnd` 时为合法的单点区间。`joinTimeBegin` 与 `joinTimeEnd` 的区间不得超过 90 天，且 `joinTimeBegin` 不得早于当前时间 180 天前。
 

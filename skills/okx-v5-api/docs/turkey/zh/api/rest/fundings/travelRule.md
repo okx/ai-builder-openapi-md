@@ -88,8 +88,6 @@ print(result)
 | amt   | String | 充值数量                                                          |
 | ts    | String | 数据生成时间，Unix 时间戳的毫秒数格式，如 `1714564800000`         |
 
----
-
 ### 解锁旅行规则充值 [funding-account-rest-api-unlock-travel-rule-deposit]
 
 提交发起人身份信息以解锁被旅行规则锁定的充值。如果充值已经解锁，则直接返回成功，不重复处理。

@@ -1,7 +1,6 @@
 ---
 site: okex
 lang: en
-name: GET / Get GLP v2 performance history
 method: GET
 path: /api/v5/users/glp/v2/history/performance
 module: users
@@ -10,15 +9,18 @@ ws: wss://ws.okx.com
 supported: true
 ---
 
-### GET / Get GLP v2 performance history
+<a id="trading-account-rest-api-get-get-glp-v2-performance-history"></a>
+<a id="trading-account-rest-api-get-glp-v2-performance-history"></a>
 
-Retrieve weekly assessment results, tier outcomes, and performance metrics for the selected GLP product and trading side. A sub-account API key retrieves the master account's GLP data.
+#### Get GLP v2 performance history
 
-#### Rate Limit: 5 requests per 2 seconds
-#### Rate limit rule: User ID
-#### Permission: Read
+Retrieve weekly GLP-A / GLP-B assessment results, tier outcomes and performance for the selected product and trading side. A sub-account API key retrieves the master account's data.
 
-#### HTTP Request
+##### Rate Limit: 5 requests per 2 seconds
+##### Rate limit rule: User ID
+##### Permission: Read
+
+##### HTTP Request
 
 `GET /api/v5/users/glp/v2/history/performance`
 
@@ -28,7 +30,7 @@ Retrieve weekly assessment results, tier outcomes, and performance metrics for t
 GET /api/v5/users/glp/v2/history/performance?bizId=16
 ```
 
-#### Request Parameters
+##### Request Parameters
 
 | **Parameter** | **Type** | **Required** | **Description** |
 | :------------ | :------- | :----------- | :-------------- |
@@ -60,7 +62,7 @@ GET /api/v5/users/glp/v2/history/performance?bizId=16
 }
 ```
 
-#### Response Parameters
+##### Response Parameters
 
 | **Parameter** | **Type** | **Description** |
 | :------------ | :------- | :-------------- |

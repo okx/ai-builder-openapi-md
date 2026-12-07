@@ -66,7 +66,6 @@ print(result)
             "ctVal": "",
             "ctValCcy": "",
             "contTdSwTime": "1704876947000",
-            "elp": "0",
             "rpi": "0",
             "expTime": "",
             "futureSettlement": false,
@@ -144,8 +143,7 @@ print(result)
 | contTdSwTime | String | 连续交易开始时间，从集合竞价、提前挂单切换到连续交易的时间，Unix时间戳格式，单位为毫秒。e.g. `1597026383085`。<br>仅适用于通过集合竞价或提前挂单上线的`SPOT`/`MARGIN`，在其他情况下返回""。 |
 | preMktSwTime | String	 | 盘前交易产品切换为正常交易的时间，Unix时间戳的毫秒数格式，如 `1597026383085`<br>仅适用于盘前`SWAP` 与盘前 X-Perp `FUTURES`。当盘前 X-Perp 转换为正常 X-Perp 时填充 |
 | openType | String | 开盘类型<br>`fix_price`: 定价开盘<br>`pre_quote`: 提前挂单<br>`call_auction`: 集合竞价 <br>只适用于`SPOT`/`MARGIN`，其他业务线返回"" |
-| elp | String | ELP 下单权限<br>`0`：该币对不支持 ELP<br>`1`：该币对支持 ELP 但用户没有权限为其下 ELP 订单<br>`2`：该币对支持 ELP 且用户有权限为其下 ELP 订单<br><br>`1/2`不代表深度中一定有 ELP 挂单 |
-| rpi | String | RPI 做市商权限。<br>`0`：该产品未开通 RPI<br>`1`：该产品已开通 RPI，但当前用户无权下 RPI 订单<br>`2`：已开通且有权限<br>`1`/`2` 不代表当前存在 RPI 流动性。<br>`elp` 在 2026年10月31日前作为别名继续被接受。 |
+| rpi | String | RPI 做市商权限。<br>`0`：该产品未开通 RPI<br>`1`：该产品已开通 RPI，但当前用户无权下 RPI 订单<br>`2`：已开通且有权限<br>`1`/`2` 不代表当前存在 RPI 流动性。 |
 | expTime          | String | 产品下线时间<br>适用于`币币/杠杆/交割/永续/期权`，对于 `交割/期权`，为交割/行权日期；亦可以为产品下线时间，有变动就会推送。                                     |
 | lever            | String | 该`instId`支持的最大杠杆倍数，不适用于`币币`、`期权`                                                                          |
 | tickSz           | String | 下单价格精度，如 `0.0001`。<br>对于 `OPTION`/`EVENTS`，该值为 tick band 中的最小 tickSz。如需获取各价格区间的精确 tickSz，请使用"获取期权价格梯度"接口并传入对应的 `instType` 参数。                                    |

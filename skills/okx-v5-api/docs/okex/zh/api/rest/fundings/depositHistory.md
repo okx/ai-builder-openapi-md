@@ -105,6 +105,9 @@ print(result)
 | depId               | String | 充值记录 ID                                                                                                                                  |
 | fromWdId            | String | 内部转账发起者提币申请 ID<br>如果该笔充值来自于内部转账，则该字段展示内部转账发起者的提币申请 ID，其他情况返回""                                                                           |
 | actualDepBlkConfirm | String | 最新的充币网络确认数                                                                                                                               |
+| xstockMultiplier    | String | 该笔充值的换算系数 |
+| xstockShareAmount   | String | 换算后的站内份额 |
+| xstockShareName     | String | 对应的站内资产名称 |
 
 <aside class="notice">
 关于充值状态<br>

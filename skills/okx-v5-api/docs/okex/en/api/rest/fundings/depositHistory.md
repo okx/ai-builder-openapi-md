@@ -105,6 +105,9 @@ print(result)
 | depId               | String | Deposit ID                                                                                                                                                                                                                                                                                                                    |
 | fromWdId            | String | Internal transfer initiator's withdrawal ID<br>If the deposit comes from internal transfer, this field displays the withdrawal ID of the internal transfer initiator, and will return "" in other cases                                                                                                                       |
 | actualDepBlkConfirm | String | The actual amount of blockchain confirmed in a single deposit                                                                                                                                                                                                                                                                 |
+| xstockMultiplier    | String | Conversion multiplier for this deposit |
+| xstockShareAmount   | String | Converted on-platform share amount |
+| xstockShareName     | String | Name of the corresponding on-platform asset |
 
 <aside class="notice">
 About deposit state<br>

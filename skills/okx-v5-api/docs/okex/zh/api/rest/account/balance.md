@@ -215,6 +215,8 @@ print(result)
 | > collateralEnabled   | Boolean   | `true`：质押币<br>`false`：非质押币<br>适用于`跨币种保证金模式 |
 | > autoLendStatus | String | 自动借出状态<br> `unsupported`：该币种不支持自动借出<br> `off`：自动借出功能关闭<br>`pending`：自动借出功能开启但未匹配<br>`active`：自动借出功能开启且已匹配 |
 | > autoLendMtAmt | String | 自动借出已匹配量<br> 当 autoLendStatus 为 `unsupported/off/pending` 时返回 0<br> 当 autoLendStatus 为 `active` 时返回已匹配量 |
+| > autoLendAmt | String | 该币种自动借出／自动质押的金额，以币种数量的十进制字符串表示，例如 `"1.25"`；无对应金额时返回 `"0"`。 |
+| > autoStakingStatus | String | 该币种自动质押状态。<br>`unsupported`：不支持<br>`off`：支持但未开启<br>`active`：已开启 |
 
 * 更多字段详情，请参考以下产品文档：<br>
 [合约账户全仓交易规则](https://www.okx.com/zh-hans/help/iii-single-currency-margin-cross-margin-trading)<br>

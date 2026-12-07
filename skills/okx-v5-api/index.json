@@ -1,7 +1,7 @@
 {
-  "version": "0.4.0",
-  "generated_at": "2026-11-03T11:44:04+00:00",
-  "endpoint_count": 409,
+  "version": "0.4.1",
+  "generated_at": "2026-12-07T10:01:59+00:00",
+  "endpoint_count": 420,
   "endpoints": [
     {
       "method": "GET",
@@ -59,6 +59,30 @@
           "doc": {
             "en": "api/rest/account/adjustLeverageInfo.md"
           }
+        },
+        "turkey": {
+          "supported": false
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v5/account/auto-earn-info",
+      "name": "Get auto earn info",
+      "module": "account",
+      "sites": {
+        "okex": {
+          "supported": true,
+          "doc": {
+            "en": "api/rest/account/autoEarnInfo.md",
+            "zh": "api/rest/account/autoEarnInfo.md"
+          }
+        },
+        "us": {
+          "supported": false
+        },
+        "my": {
+          "supported": false
         },
         "turkey": {
           "supported": false
@@ -470,6 +494,34 @@
           "doc": {
             "en": "api/rest/account/leverageInfo.md",
             "zh": "api/rest/account/leverageInfo.md"
+          }
+        },
+        "turkey": {
+          "supported": false
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v5/account/liquidity-booster-budget",
+      "name": "Get Liquidity Booster budget",
+      "module": "account",
+      "sites": {
+        "okex": {
+          "supported": true,
+          "doc": {
+            "en": "api/rest/account/liquidityBoosterBudget.md",
+            "zh": "api/rest/account/liquidityBoosterBudget.md"
+          }
+        },
+        "us": {
+          "supported": false
+        },
+        "my": {
+          "supported": true,
+          "doc": {
+            "en": "api/rest/account/liquidityBoosterBudget.md",
+            "zh": "api/rest/account/liquidityBoosterBudget.md"
           }
         },
         "turkey": {
@@ -1077,6 +1129,34 @@
     },
     {
       "method": "GET",
+      "path": "/api/v5/affiliate/invitee/relation",
+      "name": "Get invitee relation",
+      "module": "affiliate",
+      "sites": {
+        "okex": {
+          "supported": true,
+          "doc": {
+            "en": "api/rest/affiliate/inviteeRelation.md",
+            "zh": "api/rest/affiliate/inviteeRelation.md"
+          }
+        },
+        "us": {
+          "supported": false
+        },
+        "my": {
+          "supported": true,
+          "doc": {
+            "en": "api/rest/affiliate/inviteeRelation.md",
+            "zh": "api/rest/affiliate/inviteeRelation.md"
+          }
+        },
+        "turkey": {
+          "supported": false
+        }
+      }
+    },
+    {
+      "method": "GET",
       "path": "/api/v5/affiliate/link/list",
       "name": "Get link list",
       "module": "affiliate",
@@ -1196,6 +1276,30 @@
           "doc": {
             "en": "api/rest/affiliate/tvbInviteeList.md",
             "zh": "api/rest/affiliate/tvbInviteeList.md"
+          }
+        },
+        "turkey": {
+          "supported": false
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v5/affiliate/tvb/invitee/relation",
+      "name": "Get TVB invitee relation",
+      "module": "affiliate",
+      "sites": {
+        "okex": {
+          "supported": false
+        },
+        "us": {
+          "supported": false
+        },
+        "my": {
+          "supported": true,
+          "doc": {
+            "en": "api/rest/affiliate/tvbInviteeRelation.md",
+            "zh": "api/rest/affiliate/tvbInviteeRelation.md"
           }
         },
         "turkey": {
@@ -1918,13 +2022,25 @@
       "module": "asset",
       "sites": {
         "okex": {
-          "supported": false
+          "supported": true,
+          "doc": {
+            "en": "api/rest/fundings/travelRule.md",
+            "zh": "api/rest/fundings/travelRule.md"
+          }
         },
         "us": {
-          "supported": false
+          "supported": true,
+          "doc": {
+            "en": "api/rest/fundings/travelRule.md",
+            "zh": "api/rest/fundings/travelRule.md"
+          }
         },
         "my": {
-          "supported": false
+          "supported": true,
+          "doc": {
+            "en": "api/rest/fundings/travelRule.md",
+            "zh": "api/rest/fundings/travelRule.md"
+          }
         },
         "turkey": {
           "supported": true,
@@ -4439,6 +4555,30 @@
     },
     {
       "method": "GET",
+      "path": "/api/v5/public/corporate-actions",
+      "name": "Get corporate actions",
+      "module": "public",
+      "sites": {
+        "okex": {
+          "supported": true,
+          "doc": {
+            "en": "api/rest/public/corporateActions.md",
+            "zh": "api/rest/public/corporateActions.md"
+          }
+        },
+        "us": {
+          "supported": false
+        },
+        "my": {
+          "supported": false
+        },
+        "turkey": {
+          "supported": false
+        }
+      }
+    },
+    {
+      "method": "GET",
       "path": "/api/v5/public/delivery-exercise-history",
       "name": "Get delivery/exercise history",
       "module": "public",
@@ -4913,7 +5053,7 @@
     {
       "method": "GET",
       "path": "/api/v5/public/mm-instrument-types",
-      "name": "Get MM instrument types",
+      "name": null,
       "module": "public",
       "sites": {
         "okex": {
@@ -7216,8 +7356,128 @@
     },
     {
       "method": "GET",
+      "path": "/api/v5/users/glp-c/enroll/stats",
+      "name": null,
+      "module": "users",
+      "sites": {
+        "okex": {
+          "supported": true,
+          "doc": {
+            "en": "api/rest/marketMaker/glpCEnrollStats.md",
+            "zh": "api/rest/marketMaker/glpCEnrollStats.md"
+          }
+        },
+        "us": {
+          "supported": false
+        },
+        "my": {
+          "supported": false
+        },
+        "turkey": {
+          "supported": false
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v5/users/glp-c/instruments",
+      "name": null,
+      "module": "users",
+      "sites": {
+        "okex": {
+          "supported": true,
+          "doc": {
+            "en": "api/rest/marketMaker/glpCInstruments.md",
+            "zh": "api/rest/marketMaker/glpCInstruments.md"
+          }
+        },
+        "us": {
+          "supported": false
+        },
+        "my": {
+          "supported": false
+        },
+        "turkey": {
+          "supported": false
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v5/users/glp-c/quote-assessment/hour/instrument",
+      "name": null,
+      "module": "users",
+      "sites": {
+        "okex": {
+          "supported": true,
+          "doc": {
+            "en": "api/rest/marketMaker/glpCHourInstrument.md",
+            "zh": "api/rest/marketMaker/glpCHourInstrument.md"
+          }
+        },
+        "us": {
+          "supported": false
+        },
+        "my": {
+          "supported": false
+        },
+        "turkey": {
+          "supported": false
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v5/users/glp-c/quote-assessment/hour/summary",
+      "name": null,
+      "module": "users",
+      "sites": {
+        "okex": {
+          "supported": true,
+          "doc": {
+            "en": "api/rest/marketMaker/glpCHourSummary.md",
+            "zh": "api/rest/marketMaker/glpCHourSummary.md"
+          }
+        },
+        "us": {
+          "supported": false
+        },
+        "my": {
+          "supported": false
+        },
+        "turkey": {
+          "supported": false
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v5/users/glp-c/quote-assessment/minute",
+      "name": null,
+      "module": "users",
+      "sites": {
+        "okex": {
+          "supported": true,
+          "doc": {
+            "en": "api/rest/marketMaker/glpCMinuteAssessment.md",
+            "zh": "api/rest/marketMaker/glpCMinuteAssessment.md"
+          }
+        },
+        "us": {
+          "supported": false
+        },
+        "my": {
+          "supported": false
+        },
+        "turkey": {
+          "supported": false
+        }
+      }
+    },
+    {
+      "method": "GET",
       "path": "/api/v5/users/glp/historicalperformance",
-      "name": "GET / Get GLP historical performance",
+      "name": null,
       "module": "users",
       "sites": {
         "okex": {
@@ -7241,7 +7501,7 @@
     {
       "method": "GET",
       "path": "/api/v5/users/glp/todayperformance",
-      "name": "GET / Get GLP today performance",
+      "name": null,
       "module": "users",
       "sites": {
         "okex": {
@@ -7265,7 +7525,7 @@
     {
       "method": "GET",
       "path": "/api/v5/users/glp/v2/details",
-      "name": "GET / Get GLP v2 assessment details",
+      "name": null,
       "module": "users",
       "sites": {
         "okex": {
@@ -7289,7 +7549,7 @@
     {
       "method": "GET",
       "path": "/api/v5/users/glp/v2/history/performance",
-      "name": "GET / Get GLP v2 performance history",
+      "name": null,
       "module": "users",
       "sites": {
         "okex": {
@@ -7313,7 +7573,7 @@
     {
       "method": "GET",
       "path": "/api/v5/users/glp/v2/overview",
-      "name": "GET / Get GLP v2 overview",
+      "name": null,
       "module": "users",
       "sites": {
         "okex": {
@@ -8318,13 +8578,25 @@
       "module": "asset",
       "sites": {
         "okex": {
-          "supported": false
+          "supported": true,
+          "doc": {
+            "en": "api/rest/fundings/travelRule.md",
+            "zh": "api/rest/fundings/travelRule.md"
+          }
         },
         "us": {
-          "supported": false
+          "supported": true,
+          "doc": {
+            "en": "api/rest/fundings/travelRule.md",
+            "zh": "api/rest/fundings/travelRule.md"
+          }
         },
         "my": {
-          "supported": false
+          "supported": true,
+          "doc": {
+            "en": "api/rest/fundings/travelRule.md",
+            "zh": "api/rest/fundings/travelRule.md"
+          }
         },
         "turkey": {
           "supported": true,
@@ -11034,6 +11306,30 @@
           "doc": {
             "en": "api/rest/signalBot/placeSubOrder.md",
             "zh": "api/rest/signalBot/placeSubOrder.md"
+          }
+        },
+        "us": {
+          "supported": false
+        },
+        "my": {
+          "supported": false
+        },
+        "turkey": {
+          "supported": false
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v5/users/glp-c/enroll-instruments",
+      "name": null,
+      "module": "users",
+      "sites": {
+        "okex": {
+          "supported": true,
+          "doc": {
+            "en": "api/rest/marketMaker/glpCEnrollInstruments.md",
+            "zh": "api/rest/marketMaker/glpCEnrollInstruments.md"
           }
         },
         "us": {

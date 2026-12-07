@@ -37,7 +37,7 @@ GET /api/v5/account/adjust-leverage-info?instType=MARGIN&mgnMode=isolated&lever=
 | lever     | String | 是    | 杠杆倍数                                                                               |
 | instId    | String | 可选   | 产品ID，如 `BTC-USDT`<br>必填的场景有：交割永续，逐仓杠杆，以及`合约模式`下全仓杠杆。                               |
 | ccy       | String | 可选   | 保证金币种，如 `BTC`<br>逐仓杠杆及`合约模式`/`跨币种保证金模式`/`组合保证金模式`的全仓杠杆时必填。                      |
-| posSide   | String | 否    | 持仓方向<br>`net`: 默认值，代表买卖模式<br>`long`: 开平模式下的多仓<br>`short`：开平模式下的空仓<br>适用于`交割`/`永续`。 |
+| posSide   | String | 否    | 持仓方向<br>`net`: 默认值，代表买卖模式<br>`long`: 开平模式下的多仓<br>`short`：开平模式下的空仓<br>适用于`交割`/`永续`。<br>开平仓模式下，建议传入 `long` 或 `short` 以获取准确的方向差异化结果 |
 
 > 返回结果
 
@@ -71,7 +71,7 @@ GET /api/v5/account/adjust-leverage-info?instType=MARGIN&mgnMode=isolated&lever=
 | estLiqPx    | String   | 对应杠杆倍数下的预估强平价，仅在有仓位时有值                                            |
 | estMgn      | String   | 对应杠杆倍数下，仓位预估所需的保证金数量<br>对于杠杆仓位，为所需交易货币保证金<br>对于交割或永续仓位，为仓位所需保证金 |
 | estQuoteMgn      | String   | 对应杠杆倍数下，仓位预估所需的计价货币保证金数量                                          |
-| estMaxAmt      | String   | 对于杠杆，为对应杠杆倍数下，交易货币预估最大可借<br>对于交割和永续，为对应杠杆倍数下，预估的最大可开张数           |
+| estMaxAmt      | String   | 对于杠杆，为对应杠杆倍数下，交易货币预估最大可借<br>对于交割和永续，为对应杠杆倍数下，预估的最大可开张数。<br>开平仓模式下，梯度档位根据 `posSide` 参数按方向单独计算           |
 | estQuoteMaxAmt      | String   | 对应杠杆倍数下，杠杆计价货币预估最大可借                                              |
 | existOrd      | Boolean   | 当前是否存在挂单 <br>`true`：存在挂单<br>`false`：不存在挂单                       |
 | maxLever      | String   | 最大杠杆倍数                                                            |

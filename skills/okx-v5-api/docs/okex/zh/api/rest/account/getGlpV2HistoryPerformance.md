@@ -1,7 +1,6 @@
 ---
 site: okex
 lang: zh
-name: 获取 GLP v2 历史绩效
 method: GET
 path: /api/v5/users/glp/v2/history/performance
 module: users
@@ -10,15 +9,17 @@ ws: wss://ws.okx.com
 supported: true
 ---
 
-### 获取 GLP v2 历史绩效 [trading-account-rest-api-get-glp-v2-performance-history]
+<a id="trading-account-rest-api-get-glp-v2-performance-history"></a>
 
-获取所选 GLP 产品及交易方向的每周考核结果、等级变更和绩效指标。子账户 API key 获取的是主账户的 GLP 数据。
+#### 获取 GLP v2 历史绩效 [overview-global-liquidity-program-glp-a-glp-b-get-glp-v2-performance-history]
 
-#### 限速：5次/2s
-#### 限速规则：User ID
-#### 权限：读取
+获取所选产品及交易方向的 GLP-A / GLP-B 周度考核结果、等级结果和表现。子账户 API key 返回主账户的数据。
 
-#### HTTP请求
+##### 限速：5次/2s
+##### 限速规则：User ID
+##### 权限：读取
+
+##### HTTP请求
 
 `GET /api/v5/users/glp/v2/history/performance`
 
@@ -28,7 +29,7 @@ supported: true
 GET /api/v5/users/glp/v2/history/performance?bizId=16
 ```
 
-#### 请求参数
+##### 请求参数
 
 | **参数名** | **类型** | **是否必须** | **描述** |
 | :--------- | :------- | :----------- | :------- |
@@ -60,7 +61,7 @@ GET /api/v5/users/glp/v2/history/performance?bizId=16
 }
 ```
 
-#### 返回参数
+##### 返回参数
 
 | **参数名** | **类型** | **描述** |
 | :--------- | :------- | :------- |

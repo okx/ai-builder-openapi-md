@@ -1,7 +1,6 @@
 ---
 site: okex
 lang: en
-name: GET / Get GLP today performance
 method: GET
 path: /api/v5/users/glp/todayperformance
 module: users
@@ -10,14 +9,18 @@ ws: wss://ws.okx.com
 supported: true
 ---
 
-### GET / Get GLP today performance
+<a id="trading-account-rest-api-get-get-glp-today-performance"></a>
+
+#### Get GLP today performance
+
+**Deprecated.** This endpoint returns results of the previous monthly GLP assessment and is no longer maintained. Data covers assessments before September 2026 only. Use Get GLP v2 overview / assessment details / performance history for current GLP-A / GLP-B weekly assessment results.
 
 Retrieve the current day and month-to-date (MTD) GLP performance snapshot for the authenticated account, covering all enrolled programs (Spot / Perp / Expiry & Nitro). No request parameters; the account is resolved from the API key. Only enrolled GLP market maker accounts can access this endpoint; sub-accounts resolve to their master account.
 
-#### Rate Limit: 5 requests per 2 seconds
-#### Rate limit rule: User ID
+##### Rate Limit: 5 requests per 2 seconds
+##### Rate limit rule: User ID
 
-#### HTTP Request
+##### HTTP Request
 
 `GET /api/v5/users/glp/todayperformance`
 
@@ -27,7 +30,7 @@ Retrieve the current day and month-to-date (MTD) GLP performance snapshot for th
 GET /api/v5/users/glp/todayperformance
 ```
 
-#### Request Parameters
+##### Request Parameters
 
 None. The account is resolved from the authenticated session.
 
@@ -89,7 +92,7 @@ None. The account is resolved from the authenticated session.
 }
 ```
 
-#### Response Parameters
+##### Response Parameters
 
 | **Parameter** | **Type** | **Description** |
 | :------------ | :------- | :-------------- |

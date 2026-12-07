@@ -88,7 +88,7 @@ print(result)
 | data       | Array of objects   | 包含结果的对象数组              |
 | > ordId      | String   | 订单ID                        |
 | > clOrdId    | String   | 客户自定义订单ID              |
-| > ts    | String  | 订单创建时间，Unix时间戳的毫秒数格式，如 `1597026383085`。与订单频道中的 `cTime` 相同。  |
+| > ts    | String  | 撤单时间，Unix时间戳的毫秒数格式，如 `1597026383085`。  |
 | > sCode      | String   | 事件执行结果的code，0代表成功 |
 | > sMsg       | String   | 事件执行失败时的msg           |
 | inTime | String | REST网关接收请求时的时间戳，Unix时间戳的微秒数格式，如 `1597026383085123` <br>返回的时间是请求验证后的时间。|

@@ -1,7 +1,6 @@
 ---
 site: okex
 lang: zh
-name: 获取 GLP v2 概览
 method: GET
 path: /api/v5/users/glp/v2/overview
 module: users
@@ -10,15 +9,19 @@ ws: wss://ws.okx.com
 supported: true
 ---
 
-### 获取 GLP v2 概览 [trading-account-rest-api-get-glp-v2-overview]
+<a id="trading-account-rest-api-get-glp-v2-overview"></a>
 
-获取当前账户的 GLP 注册信息、当前等级、预估等级、等级要求及本周绩效。子账户 API key 获取的是主账户的 GLP 数据。
+#### 获取 GLP v2 概览 [overview-global-liquidity-program-glp-a-glp-b-get-glp-v2-overview]
 
-#### 限速：5次/2s
-#### 限速规则：User ID
-#### 权限：读取
+获取当前鉴权账户有效的 GLP-A / GLP-B 报名信息、当前等级、下一期预估等级、等级要求及本周累计表现。子账户 API key 返回主账户的数据。
 
-#### HTTP请求
+周度考核：升级于周二 00:00（UTC+8）生效，降级于周三 00:00（UTC+8）生效。`gracePeriodEndTime` 为最早可降级时间。
+
+##### 限速：5次/2s
+##### 限速规则：User ID
+##### 权限：读取
+
+##### HTTP请求
 
 `GET /api/v5/users/glp/v2/overview`
 
@@ -28,7 +31,7 @@ supported: true
 GET /api/v5/users/glp/v2/overview
 ```
 
-#### 请求参数
+##### 请求参数
 
 无请求参数。
 
@@ -81,7 +84,7 @@ GET /api/v5/users/glp/v2/overview
 }
 ```
 
-#### 返回参数
+##### 返回参数
 
 | **参数名** | **类型** | **描述** |
 | :--------- | :------- | :------- |
@@ -96,7 +99,7 @@ GET /api/v5/users/glp/v2/overview
 | > gracePeriodEndTime | String | 降级最早生效日期。Unix 毫秒时间戳。不适用时返回空字符串。 |
 | > requirement | Array of objects | GLP 等级的市场份额门槛。 |
 | >> tier | String | GLP 等级名称。 |
-| >> share | String | 所需市场份额，以小数表示。`"0.007"` = 0.7%。不可用时为 `null`。 |
+| >> share | String | 所需市场份额，以小数表示。GLP-A 门槛为未加权份额；GLP-B 现货和永续合约门槛为调整后的份额。`"0.007"` = 0.7%。不可用时为 `null`。 |
 | > performance | Array of objects | 按交易日统计的本周绩效。 |
 | >> date | String | 交易日。Unix 毫秒时间戳。 |
 | >> assessPeriod | String | 该交易日所属的考核周期。<br>`PREVIOUS`<br>`CURRENT` |

@@ -215,6 +215,8 @@ print(result)
 | > collateralEnabled    | Boolean   | `true`: Collateral enabled<br>`false`: Collateral disabled<br>Applicable to `Multi-currency margin`                                                                                                                                                                                                                                                                                                                                                                                                   |
 | > autoLendStatus | String | Auto lend status<br> `unsupported`: auto lend is not supported by this currency<br> `off`: auto lend is supported but turned off<br> `pending`: auto lend is turned on but pending matching<br> `active`: auto lend is turned on and matched |
 | > autoLendMtAmt | String | Auto lend currency matched amount<br> Return "0" when autoLendStatus is `unsupported/off/pending`. Return matched amount when autoLendStatus is `active` |
+| > autoLendAmt | String | Amount of this currency automatically lent or staked, expressed as a decimal string in units of the currency, e.g. `"1.25"`. Returns `"0"` when there is no corresponding amount. |
+| > autoStakingStatus | String | Auto staking status for this currency.<br>`unsupported`: Not supported<br>`off`: Supported but not enabled<br>`active`: Enabled |
 
 * Regarding more parameter details, you can refer to product documentations below:<br>
 [Futures mode: cross margin trading](https://www.okx.com/help/iii-single-currency-margin-cross-margin-trading) <br>

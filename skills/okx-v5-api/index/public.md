@@ -6,6 +6,7 @@ Supported per site (✓ = available, ✗ = not on that site). The `doc` column i
 |---|---|---|---|:-:|:-:|:-:|:-:|
 | GET | /api/v5/public/block-trades | Get public single-leg transactions of block trades | api/rest/market/blockTrades_new.md | ✓ | ✗ | ✗ | ✗ |
 | GET | /api/v5/public/convert-contract-coin | Unit convert | api/rest/public/unitConvert.md | ✓ | ✓ | ✗ | ✗ |
+| GET | /api/v5/public/corporate-actions | Get corporate actions | api/rest/public/corporateActions.md | ✓ | ✗ | ✗ | ✗ |
 | GET | /api/v5/public/delivery-exercise-history | Get delivery/exercise history | api/rest/public/deliveryExerciseHistory.md | ✓ | ✓ | ✓ | ✗ |
 | GET | /api/v5/public/delta-hedge-currencies | Get Delta hedge currencies | api/rest/public/deltaHedgeCurrencies.md | ✓ | ✗ | ✗ | ✗ |
 | GET | /api/v5/public/discount-rate-interest-free-quota | Get discount rate and interest-free quota | api/rest/public/discountRateFreeInterest.md | ✓ | ✓ | ✗ | ✗ |
@@ -23,7 +24,7 @@ Supported per site (✓ = available, ✗ = not on that site). The `doc` column i
 | GET | /api/v5/public/interest-rate-loan-quota | Get interest rate and loan quota | api/rest/public/interestRateLoanQuota.md | ✓ | ✓ | ✗ | ✗ |
 | GET | /api/v5/public/mark-price | Get mark price | api/rest/public/markPrice.md | ✓ | ✓ | ✓ | ✗ |
 | GET | /api/v5/public/market-data-history | Get historical market data | api/rest/public/marketDataHistory.md | ✓ | ✗ | ✗ | ✗ |
-| GET | /api/v5/public/mm-instrument-types | Get MM instrument types | api/rest/public/getMmInstrumentTypes.md | ✓ | ✗ | ✗ | ✗ |
+| GET | /api/v5/public/mm-instrument-types |  | api/rest/public/getMmInstrumentTypes.md | ✓ | ✗ | ✗ | ✗ |
 | GET | /api/v5/public/open-interest | Get open interest | api/rest/public/openInterest.md | ✓ | ✓ | ✓ | ✗ |
 | GET | /api/v5/public/opt-summary | Get option market data | api/rest/public/optSummary.md | ✓ | ✓ | ✗ | ✗ |
 | GET | /api/v5/public/option-trades | GET / Option trades | api/rest/public/optionTrades.md | ✓ | ✓ | ✗ | ✗ |

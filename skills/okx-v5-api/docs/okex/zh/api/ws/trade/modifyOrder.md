@@ -130,7 +130,7 @@ type: guide
 | data     | Array of objects  | 请求成功后返回的数据                                         |
 | > ordId   | String | 订单ID                                                       |
 | > clOrdId | String | 用户提供的订单ID                                             |
-| > ts    | String  | 订单创建时间，Unix时间戳的毫秒数格式，如 `1597026383085`。与订单频道中的 `cTime` 相同。  |
+| > ts    | String  | 改单时间，Unix时间戳的毫秒数格式，如 `1597026383085`。  |
 | > reqId   | String | 用户提供的reqId<br>如果用户在请求中提供reqId，则返回相应reqId |
 | > sCode   | String | 订单状态码，0 代表成功                                       |
 | > sMsg    | String | 订单状态消息                                                 |

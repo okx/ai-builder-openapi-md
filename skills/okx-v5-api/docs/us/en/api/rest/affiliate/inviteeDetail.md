@@ -31,6 +31,8 @@ GET /api/v5/affiliate/invitee/detail?uid=11111111&periodType=last_30d
 | uid      | String | Yes      | UID of the invitee. Only applicable to the UID of invitee master account. <br/> The data returned covers invitee master account and invitee sub-accounts. |
 | periodType | String | No     | Stats window for `volPeriod`.<br>`last_7d`<br>`last_30d`<br>`this_month`<br>`last_month`<br>`total`<br>`today`<br>`this_week`<br>When omitted, `volPeriod` is not returned. `custom` is not supported on this endpoint; `custom` or any unknown value returns `51000`. |
 
+Query parameters not listed above are rejected as a parameter error.
+
 > Returned results
 
 ```json
@@ -77,4 +79,4 @@ GET /api/v5/affiliate/invitee/detail?uid=11111111&periodType=last_30d
 | accFee             | String   | Accumulated Amount of trading fee in USDT<br/>If there is no any fee, 0 will be returned |
 | kycTime            | String   | KYC2 verification time. Unix timestamp in millisecond format and the precision is in day<br/>If user has not passed KYC2, "" will be returned                                                                                           |
 | region             | String   | User country or region. e.g. "United Kingdom"                                                                                                                                                                                           |
-| affiliateCode      | String   | Affiliate invite code that the invitee registered/recalled via                                                                                                                                                 |
+| affiliateCode      | String   | Name of the invitee's attributed invite channel. Falls back to the channel ID when the channel name is unavailable; returns `""` when the invitee has no attributed channel. |

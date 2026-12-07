@@ -30,12 +30,11 @@ GET /api/v5/affiliate/invitee/list?page=1&kycStatus=verified
 
 | **Parameter**       | **Type** | **Required** | **Description** |
 | :------------------ | :------- | :----------- | :-------------- |
-| page                | String   | No           | 1-indexed page number. Non-numeric values fall back to `1`. The default is `1`. |
-| limit               | String   | No           | Items per page. Clamped to `[1, 100]`. The default is `100`. |
+| page                | String   | No           | 1-indexed page number. The default is `1`. Empty, non-numeric or non-positive values are treated as `1`. |
+| limit               | String   | No           | Items per page. The default is `100`, and the maximum is `1000`.<br>A numeric value greater than `1000` is rejected as a parameter error. Non-numeric values fall back to the default, and values below `1` are treated as `1`. |
 | periodType          | String   | No           | Stats window.<br>`last_7d`<br>`last_30d`<br>`this_month`<br>`last_month`<br>`total`<br>`today`<br>`this_week`<br>`custom`: pass `begin` and `end` to define a custom window. |
 | begin               | String   | Conditional  | Custom stats-window start, Unix timestamp in millisecond format. Required when `periodType=custom`, together with `end`. Inclusive. |
 | end                 | String   | Conditional  | Custom stats-window end, Unix timestamp in millisecond format. Required when `periodType=custom`, together with `begin`. Inclusive. |
-| keyword             | String   | No           | Search by UID or channel name. |
 | commissionCategory  | String   | No           | Commission calculation category.<br>`SPOT`<br>`DERIVATIVE`<br>`BSC` |
 | orderBy             | String   | No           | Sort field.<br>`cTime`<br>`depAmt`<br>`vol`<br>`fee`<br>`rebate`<br>The default is `cTime`. |
 | orderDir            | String   | No           | Sort direction.<br>`asc`<br>`desc`<br>The default is `desc`. |
@@ -46,7 +45,9 @@ GET /api/v5/affiliate/invitee/list?page=1&kycStatus=verified
 | joinTimeEnd         | String   | Conditional  | Filter upper bound on `joinTime` (the relationship-established time), Unix timestamp in millisecond format. Inclusive. Required when `joinTimeBegin` is supplied; the two must be sent together. Independent of the `periodType` / `begin` / `end` stats window. |
 
 When `periodType=custom`, supply both `begin` and `end`. Supplying only one returns `50014`.<br>
-For all other `periodType` values, server-defined windows are used and any `begin` / `end` passed alongside are ignored. The window between `begin` and `end` must not exceed 90 days. `begin` cannot be earlier than 180 days from now.
+For all other `periodType` values, server-defined windows are used; passing `begin` or `end` together with an explicit non-`custom` `periodType` is rejected as a parameter error. The window between `begin` and `end` must not exceed 90 days. `begin` cannot be earlier than 180 days from now.
+
+Query parameters not listed above are rejected as a parameter error. To look up specific invitees, use `uid`.
 
 Supply both `joinTimeBegin` and `joinTimeEnd` or neither. `joinTimeBegin` equal to `joinTimeEnd` is a valid single-point range. The `joinTimeBegin` / `joinTimeEnd` span must not exceed 90 days, and `joinTimeBegin` cannot be earlier than 180 days from now.
 
