@@ -6,6 +6,7 @@ Supported per site (✓ = available, ✗ = not on that site). The `doc` column i
 |---|---|---|---|:-:|:-:|:-:|:-:|
 | GET | /api/v5/account/account-position-risk | Get account and position risk | api/rest/account/accountPositionRisk.md | ✓ | ✓ | ✓ | ✗ |
 | GET | /api/v5/account/adjust-leverage-info | Get leverage estimated info | api/rest/account/adjustLeverageInfo.md | ✓ | ✓ | ✓ | ✗ |
+| GET | /api/v5/account/auto-earn-info | Get auto earn info | api/rest/account/autoEarnInfo.md | ✓ | ✗ | ✗ | ✗ |
 | GET | /api/v5/account/balance | Get balance | api/rest/account/balance.md | ✓ | ✓ | ✓ | ✓ |
 | GET | /api/v5/account/bills | Get bills details (last 7 days) | api/rest/account/bill7.md | ✓ | ✓ | ✓ | ✓ |
 | GET | /api/v5/account/bills-archive | Get bills details (last 3 months) | api/rest/account/bill90.md | ✓ | ✓ | ✓ | ✓ |
@@ -19,6 +20,7 @@ Supported per site (✓ = available, ✗ = not on that site). The `doc` column i
 | GET | /api/v5/account/interest-rate | Get interest rate | api/rest/account/interestRate.md | ✓ | ✓ | ✓ | ✗ |
 | GET | /api/v5/account/interest-rate-loan-quota | Get interest rate and loan quota (private) | api/rest/public/interestRateLoanQuotaPriv.md | ✗ | ✗ | ✓ | ✗ |
 | GET | /api/v5/account/leverage-info | Get leverage | api/rest/account/leverageInfo.md | ✓ | ✓ | ✓ | ✗ |
+| GET | /api/v5/account/liquidity-booster-budget | Get Liquidity Booster budget | api/rest/account/liquidityBoosterBudget.md | ✓ | ✗ | ✓ | ✗ |
 | GET | /api/v5/account/max-avail-size | Get maximum available balance/equity | api/rest/account/maxAvailSize.md | ✓ | ✓ | ✓ | ✓ |
 | GET | /api/v5/account/max-loan | Get the maximum loan of instrument | api/rest/account/maxLoan.md | ✓ | ✓ | ✓ | ✗ |
 | GET | /api/v5/account/max-size | Get maximum order quantity | api/rest/account/maxSize.md | ✓ | ✓ | ✓ | ✓ |

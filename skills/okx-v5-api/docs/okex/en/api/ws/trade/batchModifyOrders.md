@@ -193,7 +193,7 @@ Rate limit is shared with the `Amend multiple orders` REST API endpoints
 | data      | Array of objects  | Data                                                                                                                |
 | > ordId   | String | Order ID                                                                                                            |
 | > clOrdId | String | Client Order ID as assigned by the client                                                                           |
-| > ts    | String  | Order creation time. Unix timestamp format in milliseconds, e.g. `1597026383085`. Equivalent to `cTime` in the order channel. |
+| > ts    | String  | Amendment time. Unix timestamp format in milliseconds, e.g. `1597026383085`. |
 | > reqId   | String | Client Request ID as assigned by the client for order amendment <br>If the user provides reqId in the request, the corresponding reqId will be returned |
 | > sCode   | String | Order status code, `0` means success                                                                                  |
 | > sMsg    | String | Order status message                                                                                                |

@@ -66,7 +66,6 @@ print(result)
             "ctVal": "",
             "ctValCcy": "",
             "contTdSwTime": "1704876947000",
-            "elp": "0",
             "rpi": "0",
             "expTime": "",
             "futureSettlement": false,
@@ -144,8 +143,7 @@ print(result)
 | contTdSwTime | String | Continuous trading switch time. The switch time from call auction, prequote to continuous trading, Unix timestamp format in milliseconds. e.g. `1597026383085`.<br> Only applicable to `SPOT`/`MARGIN` that are listed through call auction or prequote, return "" in other cases.|
 | preMktSwTime | String	 | The time a pre-market instrument switched to normal trading, Unix timestamp format in milliseconds, e.g. `1597026383085`. <br> Only applicable to pre-market `SWAP` and pre-market X-Perp `FUTURES`. Populated when a pre-market X-Perp converts to a normal X-Perp |
 | openType | String | Open type<br> `fix_price`: fix price opening<br>`pre_quote`: pre-quote<br>`call_auction`: call auction <br>Only applicable to `SPOT`/`MARGIN`, return "" for all other business lines |
-| elp | String | ELP maker permission<br>`0`: ELP is not enabled for this symbol<br>`1`: ELP is enabled for this symbol, but current users don't have permission to place ELP orders for it. <br>`2`: ELP is enabled for this symbol, and current users have permission to place ELP orders for it. <br><br>It doesn't mean there will be ELP liquidity when elp is `1/2`. |
-| rpi | String | RPI maker permission.<br>`0`: not enabled for this instrument<br>`1`: enabled, but the current user has no permission to place RPI orders<br>`2`: enabled and permitted<br>A `1`/`2` value does not imply RPI liquidity is present.<br>`elp` remains accepted as an alias until October 31, 2026. |
+| rpi | String | RPI maker permission.<br>`0`: not enabled for this instrument<br>`1`: enabled, but the current user has no permission to place RPI orders<br>`2`: enabled and permitted<br>A `1`/`2` value does not imply RPI liquidity is present. |
 | expTime          | String | Expiry time <br>Applicable to `SPOT`/`MARGIN`/`FUTURES`/`SWAP`/`OPTION`. For `FUTURES`/`OPTION`, it is natural delivery/exercise time. It is the instrument offline time when there is `SPOT/MARGIN/FUTURES/SWAP/` manual offline. Update once change.                     |
 | lever            | String | Max Leverage,   <br>Not applicable to `SPOT`, `OPTION`                                                                                                                                                                                                                     |
 | tickSz           | String | Tick size, e.g. `0.0001`.<br>For `OPTION`/`EVENTS`, it is the minimum tickSz among tick band. Use "Get instrument tick bands" endpoint with the corresponding `instType` for accurate tickSz per price range.                                                                                                                        |

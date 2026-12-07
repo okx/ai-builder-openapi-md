@@ -22,7 +22,7 @@ Supported per site (✓ = available, ✗ = not on that site). The `doc` column i
 | GET | /api/v5/asset/subaccount/bills | Get history of sub-account transfer | api/rest/subAccount/bills.md | ✓ | ✓ | ✓ | ✓ |
 | GET | /api/v5/asset/subaccount/managed-subaccount-bills | Get history of managed sub-account transfer | api/rest/subAccount/managedSubAcctBills.md | ✓ | ✗ | ✗ | ✗ |
 | GET | /api/v5/asset/transfer-state | Get funds transfer state | api/rest/fundings/transferState.md | ✓ | ✓ | ✓ | ✓ |
-| GET | /api/v5/asset/travel-rule/get-locked | Get locked Travel Rule deposits | api/rest/fundings/travelRule.md | ✗ | ✗ | ✗ | ✓ |
+| GET | /api/v5/asset/travel-rule/get-locked | Get locked Travel Rule deposits | api/rest/fundings/travelRule.md | ✓ | ✓ | ✓ | ✓ |
 | GET | /api/v5/asset/withdrawal-history | Get withdrawal history | api/rest/fundings/withdrawalHistory.md | ✓ | ✓ | ✓ | ✓ |
 | POST | /api/v5/asset/cancel-withdrawal | Cancel withdrawal | api/rest/fundings/cancelWithdrawal.md | ✓ | ✓ | ✓ | ✓ |
 | POST | /api/v5/asset/convert/estimate-quote | Estimate quote | api/rest/convert/quote.md | ✓ | ✓ | ✓ | ✓ |
@@ -30,5 +30,5 @@ Supported per site (✓ = available, ✗ = not on that site). The `doc` column i
 | POST | /api/v5/asset/monthly-statement | Apply for monthly statement (last year) | api/rest/fundings/monthlyStatement.md | ✓ | ✓ | ✓ | ✓ |
 | POST | /api/v5/asset/subaccount/transfer | Master accounts manage the transfers between sub-accounts | api/rest/subAccount/transfer.md | ✓ | ✓ | ✓ | ✓ |
 | POST | /api/v5/asset/transfer | Funds transfer | api/rest/fundings/transfer.md | ✓ | ✓ | ✓ | ✓ |
-| POST | /api/v5/asset/travel-rule/unlock | Unlock Travel Rule deposit | api/rest/fundings/travelRule.md | ✗ | ✗ | ✗ | ✓ |
+| POST | /api/v5/asset/travel-rule/unlock | Unlock Travel Rule deposit | api/rest/fundings/travelRule.md | ✓ | ✓ | ✓ | ✓ |
 | POST | /api/v5/asset/withdrawal | Withdrawal | api/rest/fundings/withdrawal.md | ✓ | ✓ | ✓ | ✓ |

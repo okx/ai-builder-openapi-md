@@ -125,7 +125,6 @@ Notice event example
 | :----- | :------- |
 | bbo-tbt | 1000: BboTbtChannelEvent      | 
 | books-l2-tbt | 1001: BooksL2TbtChannelEvent<br>1002: BooksL2TbtExponentUpdateEvent | 
-| books-l2-tbt-elp <br>(It is not enabled) | 1003: BooksL2TbtElpChannelEvent<br>1004: BooksL2TbtElpExponentUpdateEvent |
 | trades | 1005: TradesChannelEvent |
 
 * How to manage a local order book correctly

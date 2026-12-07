@@ -167,7 +167,7 @@ Rate limit is shared with the `Cancel multiple orders` REST API endpoints
 | data      | Array of objects  | Data                               |
 | > ordId   | String | Order ID                           |
 | > clOrdId | String | Client Order ID as assigned by the client           |
-| > ts    | String  | Order creation time. Unix timestamp format in milliseconds, e.g. `1597026383085`. Equivalent to `cTime` in the order channel. |
+| > ts    | String  | Cancellation time. Unix timestamp format in milliseconds, e.g. `1597026383085`. |
 | > sCode   | String | Order status code, `0` means success |
 | > sMsg    | String | Order status message               |
 | inTime | String | Timestamp at Websocket gateway when the request is received, Unix timestamp format in microseconds, e.g. `1597026383085123`|

@@ -9,6 +9,8 @@ type: guide
 
 获取策略委托订单，首次订阅不推送，只有当下单、撤单等事件触发时，推送数据
 
+**推送限制：** 对于计划委托（`ordType=trigger`），触发后因余额不足导致委托失败（`failCode=51008`）时，本频道目前不会推送相应的 `order_failed` 状态更新。请通过 REST API 查询策略委托单状态及失败原因。
+
 #### 服务地址
 
 /ws/v5/business (需要登录)
@@ -181,7 +183,7 @@ type: guide
 | > tdMode               | String            | 交易模式<br>保证金模式      `cross`：全仓  `isolated`：逐仓 <br>非保证金模式  `cash`：现金                                              |
 | > tgtCcy               | String            | 币币市价单委托数量`sz`的单位<br>`base_ccy`：交易货币<br>`quote_ccy`：计价货币<br>仅适用于`币币`市价订单<br>默认买单为`quote_ccy`，卖单为`base_ccy`      |
 | > lever                | String            | 杠杆倍数，0.01到125之间的数值，仅适用于 `币币杠杆/交割/永续`                                                                            |
-| > state                | String            | 订单状态<br>`live`：待生效<br>`effective`：已生效<br>`canceled`：已撤销<br>`order_failed`：委托失败<br>`partially_failed`：部分委托失败<br>`partially_effective`: 部分生效      |
+| > state                | String            | 订单状态<br>`live`：待生效<br>`effective`：已生效<br>`canceled`：已撤销<br>`order_failed`：委托失败<br>`partially_failed`：部分委托失败<br>`partially_effective`: 部分生效<br>注意：计划委托触发后因余额不足（`failCode=51008`）导致的 `order_failed` 状态更新目前不推送，详见本频道的推送限制说明。 |
 | > tpTriggerPx          | String            | 止盈触发价                                                                                                           |
 | > tpTriggerPxType      | String            | 止盈触发价类型<br>`last`：最新价格<br>`index`：指数价格<br>`mark`：标记价格                                                           |
 | > tpOrdPx              | String            | 止盈委托价，委托价格为`-1`时，执行市价止盈                                                                                         |
@@ -199,7 +201,7 @@ type: guide
 | > actualSide           | String            | 实际触发方向<br>`sl`：止损<br>`tp`：止盈<br/>仅适用于`单向止盈止损委托`和`双向止盈止损委托`                                                                                    |
 | > triggerTime          | String            | 策略委托触发时间，Unix时间戳的毫秒数格式，如 `1597026383085`                                                                        |
 | > reduceOnly           | String            | 是否只减仓<br>`true` 或 `false`                                                                                           |
-| > failCode             | String            | 代表策略触发失败的原因，已撤销和已生效时为""，委托失败时有值，如 51008；<br>仅适用于单向止盈止损委托、双向止盈止损委托、移动止盈止损委托、计划委托。                                |
+| > failCode             | String            | 策略触发失败的原因码。对于本频道推送的数据，已撤销和已生效时为空字符串，委托失败时有值。<br>仅适用于单向止盈止损委托、双向止盈止损委托、移动止盈止损委托、计划委托。<br>注意：计划委托触发后因余额不足（`failCode=51008`）导致委托失败时，本频道目前不推送该事件，请通过 REST API 查询。 |
 | > algoClOrdId          | String            | 客户自定义策略订单ID                                                                                                     |
 | > cTime                | String            | 订单创建时间，Unix时间戳的毫秒数格式，如 `1597026383085`                                                                          |
 | > reqId                | String            | 修改订单时使用的request ID，如果没有修改，该字段为""                                                                                |

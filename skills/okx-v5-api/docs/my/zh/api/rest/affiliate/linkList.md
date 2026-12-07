@@ -35,6 +35,8 @@ GET /api/v5/affiliate/link/list
 | linkType    | String   | 否          | 链接类型筛选。<br>`standard`：常规节点邀请链接<br>`co_inviter`：联合邀请人共享链接 |
 | linkStatus  | String   | 否          | 链接状态。<br>`normal`<br>`abnormal` |
 
+传入上表未列出的请求参数将作为参数错误被拒绝。
+
 > 返回结果
 
 ```json

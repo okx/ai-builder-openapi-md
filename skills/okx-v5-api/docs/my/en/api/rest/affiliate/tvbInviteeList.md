@@ -24,28 +24,38 @@ The data in this section applies to affiliate accounts using the TVB incentive m
 
 ```shell
 GET /api/v5/affiliate/tvb/invitee/list?periodType=last_30d&page=1&limit=100
+
+# Query specific invitees in the EU region
+GET /api/v5/affiliate/tvb/invitee/list?periodType=last_30d&inviteeSiteDC=2&uids=855082962927686909,855082962927686910
 ```
 
 #### Request Parameters
 
 | **Parameter** | **Type**          | **Required** | **Description** |
 | :------------ | :---------------- | :----------- | :-------------- |
-| periodType    | String            | No           | Stats window for the metric fields.<br>`last_7d`<br>`last_30d`<br>`this_month`<br>`last_month`<br>`this_week`<br>`today`<br>`total`<br>`custom`: pass `begin` and `end` to define a custom window.<br>The default is `total`.<br>The window scopes the metric fields (`validVol` / `eligibleVol` / `validDepAmt` and the summary aggregates) by activity time; it does not affect which invitees are returned — the invitee set is determined by `feeTier` / `keyword`. These summary aggregates cover the entire filtered result set and do not change across pages. |
+| periodType    | String            | No           | Stats window for the metric fields.<br>`last_7d`<br>`last_30d`<br>`this_month`<br>`last_month`<br>`this_week`<br>`today`<br>`total`<br>`custom`: pass `begin` and `end` to define a custom window.<br>The default is `total`.<br>The window scopes the metric fields (`validVol` / `eligibleVol` / `validDepAmt` and the summary aggregates) by activity time and may also affect the returned invitee rows: invitees without matching data in the selected window may be absent from the list. Rows are also filtered by `feeTier` / `keyword` / `uids` / `inviteeSiteDC`. Use the invitee relation endpoint to check a current direct invite relationship. The summary aggregates do not change across pages; see the note below the table for which filters they follow. |
 | begin         | String            | Conditional  | Custom stats-window start, Unix timestamp in millisecond format. Required when `periodType=custom`, together with `end`. Inclusive. Used for a custom window — `periodType=custom`, or `periodType` omitted with both `begin` and `end` supplied. |
 | end           | String            | Conditional  | Custom stats-window end, Unix timestamp in millisecond format. Required when `periodType=custom`, together with `begin`. Inclusive. Used for a custom window — `periodType=custom`, or `periodType` omitted with both `begin` and `end` supplied. |
 | feeTier       | Array of strings  | No           | Filter by invitee fee-tier code(s): `0` = Regular, `10`–`18` = VIP1–VIP9. Numeric only. This request filter is distinct from the response `level` field, which returns a display name — see the response note. |
 | tradeType     | String            | No           | Trade product type for the volume metrics (selects which product's amounts to read, not which invitees).<br>`ALL`<br>`SPOT`<br>`DERIVATIVE`<br>`BSC`<br>The default is `ALL`. |
-| keyword       | String            | No           | Search invitees by UID. |
-| orderBy       | String            | No           | Sort field.<br>`joinTime`<br>`validDepAmt`<br>`validVol`<br>The default is `joinTime`. |
+| keyword       | String            | No           | Exact match on one positive numeric invitee UID. An omitted, empty or whitespace-only value applies no `keyword` filter. Leading and trailing whitespace around the whole value is ignored. A comma-separated value is accepted only when every item is the same UID: `123,123` is equivalent to `123`, while `123,456` is rejected. Empty items, spaces within the value, non-numeric or non-positive items are rejected. Combined with `uids` by intersection when both filters apply. |
+| uids          | String            | No           | Restrict the invitee rows to these invitee UIDs. Comma-separated positive numeric UIDs, up to 100 unique UIDs after de-duplication, e.g. `855082962927686909,855082962927686910`.<br>When omitted, the rows are not narrowed by UID. An explicit empty value, empty tokens, spaces, non-numeric or non-positive values, or more than 100 unique UIDs are rejected as a parameter error.<br>UIDs that do not exist or are not your current invitees are not returned. If no UID remains after intersecting with `keyword` and the other filters, `invitees` is empty — the full list is never returned instead. |
+| inviteeSiteDC | String            | No           | Filter invitee rows by account region.<br>`1`: HK<br>`2`: EU<br>`3`: US<br>`0` or omitted is treated as `2`. An empty string or any other value is rejected as a parameter error. |
+| orderBy       | String            | No           | Sort field.<br>`joinTime`<br>`validDepAmt`<br>`validVol`<br>The default is `joinTime`.<br>Sorting by `validVol` requires trading-volume visibility, and sorting by `validDepAmt` requires the deposit-view permission; otherwise the request is rejected. |
 | orderDir      | String            | No           | Sort order.<br>`asc`<br>`desc`<br>The default is `desc`. |
-| page          | String            | No           | 1-indexed page number. Non-numeric values fall back to `1`. The default is `1`. |
-| limit         | String            | No           | Items per page. Clamped to `[1, 100]`. The default is `100`. |
+| page          | String            | No           | 1-indexed page number. The default is `1`. An explicit value must be a positive integer; otherwise the request is rejected. |
+| limit         | String            | No           | Items per page. The default is `100`, and the maximum is `1000`. An explicit value must be a positive integer no greater than `1000`; otherwise the request is rejected. |
 
-Custom-window rules match the summary endpoint: `periodType=custom` requires both `begin` and `end`; the window (`end − begin`) must be between 1 and 90 days; `begin` must not be earlier than 180 days ago. Otherwise `50076`.<br>
+Custom-window rules match the summary endpoint: `periodType=custom` requires both `begin` and `end`; omitting either returns `50014`. When `periodType` is omitted, supplying both selects `custom`, and omitting both selects `total`; supplying only one returns `50014`. `begin` must be no later than `end`; equal timestamps are allowed. The span must not exceed 90 days, and `begin` must not be earlier than 180 days ago. Exceeding either limit returns `50076`.<br>
 The request filter `feeTier` takes numeric code(s) (`0`, `10`–`18`), while the response returns the localized display name in the `level` field (`VIP 1`).<br>
 `validDepAmt` is masked to `""` for callers lacking the deposit-view permission, same discipline as invitee detail.<br>
 `orderBy` / `orderDir` apply per request — pass them on every page call to keep ordering stable across pages. Changing the sort between page requests produces unspecified ordering (possible duplicates or gaps).<br>
-No per-invitee bonus is exposed.
+No per-invitee bonus is exposed.<br>
+Invitee rows are filtered by the region selected by `inviteeSiteDC`; `totalPage` is the total number of pages in the filtered results. Only invitees with a current, valid invite relationship that you are allowed to view are returned.<br>
+The summary aggregates (`tradingVolBonus` … `eligibleTraderCnt`) are calculated for the whole affiliate account. They follow `periodType` / `begin` / `end`, `tradeType` and `feeTier`, and are not narrowed by `inviteeSiteDC`, `uids`, `keyword` or `page`.<br>
+A metric field that is not visible to the caller is returned as `""`; a visible zero is still returned as a numeric string representing zero.<br>
+Query parameters not listed above are rejected as a parameter error.<br>
+A query failure is returned as an error; it is not reported as an empty list.
 
 > Response Example
 
@@ -76,7 +86,15 @@ No per-invitee bonus is exposed.
                     "validVol": "12500.00",
                     "eligibleVol": "9800.00",
                     "validDepAmt": "106.56",
-                    "note": "VIP client from IG"
+                    "note": "VIP client from IG",
+                    "kycStatus": "verified",
+                    "inviteeSiteDC": "2",
+                    "firstDepositTime": "1782302425000",
+                    "wdAmt": "",
+                    "assetRangeLower": "",
+                    "assetRangeUpper": "",
+                    "feeTierLevel": "0",
+                    "channelNote": "Instagram campaign"
                 },
                 {
                     "uid": "855082962927686910",
@@ -89,7 +107,15 @@ No per-invitee bonus is exposed.
                     "validVol": "48200.00",
                     "eligibleVol": "37600.00",
                     "validDepAmt": "2140.00",
-                    "note": ""
+                    "note": "",
+                    "kycStatus": "verified",
+                    "inviteeSiteDC": "2",
+                    "firstDepositTime": "1781956825000",
+                    "wdAmt": "",
+                    "assetRangeLower": "",
+                    "assetRangeUpper": "",
+                    "feeTierLevel": "10",
+                    "channelNote": ""
                 },
                 {
                     "uid": "855082962927686911",
@@ -102,7 +128,15 @@ No per-invitee bonus is exposed.
                     "validVol": "0",
                     "eligibleVol": "0",
                     "validDepAmt": "0",
-                    "note": ""
+                    "note": "",
+                    "kycStatus": "unverified",
+                    "inviteeSiteDC": "2",
+                    "firstDepositTime": "",
+                    "wdAmt": "",
+                    "assetRangeLower": "",
+                    "assetRangeUpper": "",
+                    "feeTierLevel": "0",
+                    "channelNote": ""
                 }
             ]
         }
@@ -128,10 +162,18 @@ No per-invitee bonus is exposed.
 | > joinTime          | String           | Time the invite relationship was established, Unix timestamp in millisecond format. |
 | > country           | String           | Invitee's country / region. |
 | > kycTime           | String           | KYC verification time, Unix timestamp in millisecond format. Returns `""` when not verified. |
-| > affiliateCode     | String           | The affiliate invite code the invitee registered via. |
-| > firstTradeTime    | String           | First trade time after the relationship was established, Unix timestamp in millisecond format. Returns `""` when not traded. |
+| > affiliateCode     | String           | Name of the invitee's attributed invite channel. Falls back to the channel ID when the channel name is unavailable; returns `""` when the invitee has no attributed channel. This is not a fixed invite code and not the affiliate's note. |
+| > firstTradeTime    | String           | First trade time after the relationship was established, Unix timestamp in millisecond format. Returns `""` when the invitee has not traded or the field is not visible to the caller. |
 | > level             | String           | Invitee's trading fee tier display name, e.g. `Regular User`, `VIP 1`–`VIP 9`. This is the localized display name, NOT the numeric code taken by the request `feeTier` filter — do not pass it back as a filter value. |
 | > validVol          | String           | Trading volume in the window, unit in `USDC`. | TVB only |
 | > eligibleVol       | String           | Eligible (bonus-generating) trading volume in the window, unit in `USDC`. | TVB only |
 | > validDepAmt       | String           | Invitee's deposit in the window, unit in `USDC`. Returns `""` for callers without deposit-view permission (masked). | CPS+TVB both |
 | > note              | String           | Affiliate's private note/remark on this invitee. Returns `""` when none. |
+| > kycStatus         | String           | KYC status.<br>`unknown`<br>`unverified`<br>`verified`<br>`video_verified`<br>Returns `""` when compliance info is unavailable. |
+| > inviteeSiteDC     | String           | Invitee's account region.<br>`1`: HK<br>`2`: EU<br>`3`: US |
+| > firstDepositTime  | String           | First deposit time, Unix timestamp in millisecond format. Returns `""` when there is no deposit or the field is not visible to the caller. |
+| > wdAmt             | String           | Invitee's withdrawal amount in the window, in `USDC`. Returns `""` unless the caller has both the withdrawal-view and the asset-view permissions. |
+| > assetRangeLower   | String           | Lower bound of the invitee's asset range, in `USDC`. This is a range bucket, not an exact balance. Returns `""` for callers without the asset-view permission. |
+| > assetRangeUpper   | String           | Upper bound of the invitee's asset range, in `USDC`. This is a range bucket, not an exact balance. `-1` means the highest bucket has no upper bound; in this case, `assetRangeLower` is `1000000`. Returns `""` for callers without the asset-view permission. |
+| > feeTierLevel      | String           | Fee-tier code paired with `level` for this row's fee-tier segment, in the same codes as the request `feeTier` filter.<br>`0`: Regular<br>`10`–`18`: VIP 1–VIP 9 |
+| > channelNote       | String           | Note of the invitee's attributed invite channel. Separate from `note`; returns `""` when there is no attributed channel or the channel has no note. |

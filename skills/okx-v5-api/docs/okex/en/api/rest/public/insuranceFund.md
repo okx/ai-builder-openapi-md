@@ -12,7 +12,7 @@ supported: true
 
 ### Get security fund
 
-Get security fund balance information
+Get security fund balance information. Returns records from the last 30 days.
 
 #### Rate Limit: 10 requests per 2 seconds
 #### Rate limit rule: IP
@@ -24,7 +24,7 @@ Get security fund balance information
 > Request Example
 
 ```shell
-GET /api/v5/public/insurance-fund?instType=SWAP&uly=BTC-USD
+GET /api/v5/public/insurance-fund?instType=SWAP&instFamily=BTC-USD
 ```
 
 ```python
@@ -37,7 +37,7 @@ publicDataAPI = PublicData.PublicAPI(flag=flag)
 # Get security fund balance information
 result = publicDataAPI.get_insurance_fund(
     instType="SWAP",
-    uly="BTC-USD"
+    instFamily="BTC-USD"
 )
 print(result)
 ```
@@ -47,7 +47,7 @@ print(result)
 | Parameter      | Type    | Required        | Description                                                                                                                                        |
 |:---------------|:--------|:----------------|:---------------------------------------------------------------------------------------------------------------------------------------------------|
 | instType       | String  | Yes             | Instrument type<br>`MARGIN`<br>`SWAP`<br>`FUTURES`<br>`OPTION`                                                                           |
-| type           | String  | No              | Type<br>`liquidation_balance_deposit`<br>`bankruptcy_loss`<br><del>`platform_revenue`</del>(Deprecated, returns empty values. To be removed in a future update) <br><del>`adl`</del>(Deprecated, returns empty values. To be removed in a future update) <br>The default is `all type`                                     |
+| type           | String  | No              | Type<br>`liquidation_balance_deposit`<br>`bankruptcy_loss`<br>`rebalance`<br>Returns all types if not specified |
 | instFamily     | String  | Conditional        | Instrument family<br>Required for `FUTURES`/`SWAP`/`OPTION` |
 | ccy            | String  | Conditional        | Currency, only applicable to `MARGIN`                                                                                                              |
 | before         | String  | No              | Pagination of data to return records newer than the requested `ts`                                                                                 |
@@ -63,12 +63,9 @@ print(result)
         {
             "details": [
                 {
-                    "adlType": "",
                     "amt": "1343.1308",
                     "balance": "1369179138.7489",
                     "ccy": "ETH",
-                    "maxBal": "",
-                    "maxBalTs": "",
                     "ts": "1704883083000",
                     "type": "liquidation_balance_deposit"
                 }
@@ -91,15 +88,11 @@ print(result)
 | instType |	String |	Instrument type |
 | details            | Array of objects | security fund data                                                                                 |
 | > balance          | String           | The balance of security fund                                                                       |
-| > amt              | String           | The change in the balance of security fund <br>Applicable when type is `liquidation_balance_deposit` or `bankruptcy_loss`                                                          |
+| > amt              | String           | The change in the balance of security fund<br>For `rebalance`, the net transfer amount of the day, with its sign |
 | > ccy              | String           | The currency of security fund                                                                      |
-| > type             | String           | The type of security fund<br>`liquidation_balance_deposit`<br>`bankruptcy_loss`<br><del>`platform_revenue`</del>(Deprecated, returns empty values)<br><del>`adl`</del>(Deprecated, returns empty values)                                                                          |
-| > maxBal | String | ~~Maximum security fund balance in the past eight hours <br>Only applicable when type is `adl`~~(Deprecated, returns empty values) |
-| > maxBalTs | String | ~~Timestamp when security fund balance reached maximum in the past eight hours, Unix timestamp format in milliseconds, e.g. `1597026383085` <br>Only applicable when type is `adl`~~(Deprecated, returns empty values) |
-| > decRate | String | ~~Real-time security fund decline rate (compare balance and maxBal) <br>Only applicable when type is `adl`~~(Deprecated) |
-| > adlType | String | ~~ADL related events <br>`rate_adl_start`: ADL begins due to high security fund decline rate <br>`bal_adl_start`: ADL begins due to security fund balance falling <br>`pos_adl_start`：ADL begins due to the volume of liquidation orders falls to a certain level (only applicable to premarket symbols) <br>`adl_end`: ADL ends <br>Only applicable when type is `adl`~~(Deprecated, returns empty values) |
+| > type             | String           | The type of security fund<br>`liquidation_balance_deposit`<br>`bankruptcy_loss`<br>`rebalance`: fund transfers between the security fund and other platform accounts |
 | > ts               | String           | The update timestamp of security fund. Unix timestamp format in milliseconds, e.g. `1597026383085` |
 
 <aside class="notice">
-The `regular_update` type has been removed. The `adl` and `platform_revenue` types are deprecated and currently return empty values; they will be removed in a future update. The `amt` field presents the difference in security fund balance when the `type` is `liquidation_balance_deposit` or `bankruptcy_loss`, which is generated once per day around 08:00 am (UTC).
+Data is retained for the last 30 days. The `amt` of `liquidation_balance_deposit` and `bankruptcy_loss` records is generated once per day around 08:00 am (UTC). `rebalance` records are aggregated per day; days with a zero net amount are not returned.
 </aside>

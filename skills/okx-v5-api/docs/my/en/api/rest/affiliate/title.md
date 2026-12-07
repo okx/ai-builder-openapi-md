@@ -40,10 +40,36 @@ CPS endpoints use the /api/v5/affiliate/… paths; TVB endpoints use the
 | Get CPS invitee detail | `/api/v5/affiliate/invitee/detail` | CPS |
 | Get CPS invitee list | `/api/v5/affiliate/invitee/list` | CPS |
 | Get CPS link list | `/api/v5/affiliate/link/list` | CPS |
+| Get CPS invitee relation | `/api/v5/affiliate/invitee/relation` | CPS |
 | Get TVB performance summary | `/api/v5/affiliate/tvb/performance/summary` | TVB |
 | Get TVB bonus breakdown by fee tier | `/api/v5/affiliate/tvb/tier-breakdown` | TVB |
 | Get TVB invitee list | `/api/v5/affiliate/tvb/invitee/list` | TVB |
 | Get TVB invitee detail | `/api/v5/affiliate/tvb/invitee/detail` | TVB |
 | Get TVB link list | `/api/v5/affiliate/tvb/link/list` | TVB |
+| Get TVB invitee relation | `/api/v5/affiliate/tvb/invitee/relation` | TVB |
+
+CPS and TVB invitee lists handle invalid pagination values differently. CPS treats non-positive `page` and `limit` as `1`; empty or non-numeric values fall back to `page=1` and `limit=100`. TVB rejects explicitly supplied empty, non-numeric or non-positive values. Both endpoints reject a numeric `limit` above `1000`.
+
+## Request validation and incentive model check
+
+The following endpoints accept only the query parameters listed in their request parameter tables; any other query parameter is rejected as a parameter error instead of being ignored:
+
+- `GET /api/v5/affiliate/performance/summary`
+- `GET /api/v5/affiliate/invitee/detail`
+- `GET /api/v5/affiliate/invitee/list`
+- `GET /api/v5/affiliate/link/list`
+- `GET /api/v5/affiliate/tvb/performance/summary`
+- `GET /api/v5/affiliate/tvb/tier-breakdown`
+- `GET /api/v5/affiliate/tvb/invitee/list`
+- `GET /api/v5/affiliate/tvb/invitee/detail`
+- `GET /api/v5/affiliate/tvb/link/list`
+
+For these endpoints, the affiliate's incentive model is checked against the end of the queried data window rather than only the account's current model. A request is rejected when the account did not use the endpoint's incentive model (CPS or TVB) at that time, or when the model for that time cannot be determined.
+
+The following time-parameter rules apply only to endpoints whose request parameter tables include `begin` and `end`: these parameters must be supplied together and can only be used with `periodType=custom` or when `periodType` is omitted. When `periodType` is omitted, supplying both selects `custom`, and omitting both selects `total`. Supplying only one is rejected as a parameter error. Passing `begin` or `end` together with any other explicit `periodType` is also rejected as a parameter error.
+
+Calendar-day boundaries for preset windows use UTC+8. `last_7d` and `last_30d` end at the end of the previous day, and `last_month` ends at the end of the previous calendar month. Endpoints without time-window parameters check the incentive model at the current time.
+
+The invitee relation endpoints (CPS and TVB) are not subject to the parameter allowlist or the incentive model check described above.
 
 ## REST API

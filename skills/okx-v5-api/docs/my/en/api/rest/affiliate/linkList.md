@@ -34,6 +34,8 @@ GET /api/v5/affiliate/link/list
 | linkType      | String   | No           | Link kind filter.<br>`standard`: regular affiliate invite link<br>`co_inviter`: co-inviter shared link |
 | linkStatus    | String   | No           | Link status.<br>`normal`<br>`abnormal` |
 
+Query parameters not listed above are rejected as a parameter error.
+
 > Response Example
 
 ```json

@@ -123,7 +123,6 @@ SBE XML schema 已经发布：
 | :----- | :------- |
 | bbo-tbt | 1000: BboTbtChannelEvent      | 
 | books-l2-tbt | 1001: BooksL2TbtChannelEvent<br>1002: BooksL2TbtExponentUpdateEvent | 
-| books-l2-tbt-elp <br>（未启用） | 1003: BooksL2TbtElpChannelEvent<br>1004: BooksL2TbtElpExponentUpdateEvent |
 | trades | 1005: TradesChannelEvent |
 
 * 如何正确管理本地订单簿

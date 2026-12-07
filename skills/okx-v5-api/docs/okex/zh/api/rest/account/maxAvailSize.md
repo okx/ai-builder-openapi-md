@@ -82,8 +82,8 @@ print(result)
 | **参数名** | **类型** | **描述**         |
 | :--------- | :------- | :--------------- |
 | instId     | String   | 产品ID       |
-| availBuy   | String   | 最大买入可用余额/保证金 |
-| availSell  | String   | 最大卖出可用余额/保证金 |
+| availBuy   | String   | 最大买入可用余额/保证金。<br>开平仓模式下，`交割`/`永续`的梯度档位按多头方向单独计算 |
+| availSell  | String   | 最大卖出可用余额/保证金。<br>开平仓模式下，`交割`/`永续`的梯度档位按空头方向单独计算 |
 
 <aside class="notice">
 币币/币币杠杆时availBuy为计价货币，availSell为交易货币。<br >全仓币币杠杆时，availBuy和availSell均为指定保证金的币种。

@@ -39,9 +39,13 @@ GET /api/v5/affiliate/tvb/link/list?linkType=standard
 | linkStatus    | String   | No           | Link status.<br>`normal`<br>`abnormal` |
 
 When `periodType=custom`, supply both `begin` and `end`. Supplying only one returns `50014`.<br>
-For all other `periodType` values, server-defined windows are used and any `begin` / `end` passed alongside are ignored.<br>
-When `periodType` is omitted, the window falls back to `custom` if both `begin` and `end` are present, otherwise `total`.<br>
-A custom window (`end − begin`) must be between 1 and 90 days; `begin` must not be earlier than 180 days ago. Otherwise `50076`.
+For all other `periodType` values, server-defined windows are used; passing `begin` or `end` together with an explicit non-`custom` `periodType` is rejected as a parameter error.<br>
+When `periodType` is omitted, supplying both `begin` and `end` selects `custom`, and omitting both selects `total`. Supplying only one returns `50014`.<br>
+A custom window requires `begin` to be no later than `end`; equal timestamps are allowed. The span must not exceed 90 days, and `begin` must not be earlier than 180 days ago. Exceeding either limit returns `50076`.
+
+Query parameters not listed above are rejected as a parameter error.
+
+A metric field that is not visible to the caller is returned as `""`; a visible zero is still returned as a numeric string representing zero.
 
 > Response Example
 

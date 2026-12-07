@@ -31,6 +31,8 @@ GET /api/v5/affiliate/invitee/detail?uid=11111111&periodType=last_30d
 | uid   | String | 是    | 被邀请人UID，仅支持使用被邀请人母账号的 UID<br/>返回数据中涵盖了被邀请人母账户和子账户。 |
 | periodType | String | 否 | `volPeriod` 的统计窗口。<br>`last_7d`<br>`last_30d`<br>`this_month`<br>`last_month`<br>`total`<br>`today`<br>`this_week`<br>不传时不返回 `volPeriod`。本接口不支持 `custom`；`custom` 或任意未知值返回 `51000`。 |
 
+传入上表未列出的请求参数将作为参数错误被拒绝。
+
 > 返回结果
 
 ```json
@@ -77,4 +79,4 @@ GET /api/v5/affiliate/invitee/detail?uid=11111111&periodType=last_30d
 | accFee            | String   | 累计交易手续费，单位为 USDT<br/>如果没有交易手续费，返回 0 |
 | kycTime           | String   | KYC2 认证时间. Unix时间戳的毫秒数格式，且精确到天<br/>如果没有通过 KYC2, 返回 ""                       |
 | region            | String   | 国家或地区，如"英国"                                                                 |
-| affiliateCode     | String   | 节点邀请码                                                                       |
+| affiliateCode     | String   | 被邀请人归属邀请渠道的名称。渠道名称不可用时回退为渠道 ID；被邀请人无归属渠道时返回 `""`。 |

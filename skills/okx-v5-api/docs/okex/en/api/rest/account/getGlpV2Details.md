@@ -1,7 +1,6 @@
 ---
 site: okex
 lang: en
-name: GET / Get GLP v2 assessment details
 method: GET
 path: /api/v5/users/glp/v2/details
 module: users
@@ -10,15 +9,18 @@ ws: wss://ws.okx.com
 supported: true
 ---
 
-### GET / Get GLP v2 assessment details
+<a id="trading-account-rest-api-get-get-glp-v2-assessment-details"></a>
+<a id="trading-account-rest-api-get-glp-v2-assessment-details"></a>
 
-Retrieve daily and week-to-date performance for the selected GLP product and trading side within the current assessment period. A sub-account API key retrieves the master account's GLP data.
+#### Get GLP v2 assessment details
 
-#### Rate Limit: 5 requests per 2 seconds
-#### Rate limit rule: User ID
-#### Permission: Read
+Retrieve daily and week-to-date GLP-A / GLP-B performance for the selected product and trading side within the current assessment week. A sub-account API key retrieves the master account's data.
 
-#### HTTP Request
+##### Rate Limit: 5 requests per 2 seconds
+##### Rate limit rule: User ID
+##### Permission: Read
+
+##### HTTP Request
 
 `GET /api/v5/users/glp/v2/details`
 
@@ -28,7 +30,7 @@ Retrieve daily and week-to-date performance for the selected GLP product and tra
 GET /api/v5/users/glp/v2/details?bizId=16
 ```
 
-#### Request Parameters
+##### Request Parameters
 
 | **Parameter** | **Type** | **Required** | **Description** |
 | :------------ | :------- | :----------- | :-------------- |
@@ -73,7 +75,7 @@ GET /api/v5/users/glp/v2/details?bizId=16
 }
 ```
 
-#### Response Parameters
+##### Response Parameters
 
 | **Parameter** | **Type** | **Description** |
 | :------------ | :------- | :-------------- |
@@ -81,10 +83,10 @@ GET /api/v5/users/glp/v2/details?bizId=16
 | assessEndTime | String | End of the assessment period. Unix timestamp in milliseconds. |
 | performance | Array of objects | Daily and week-to-date performance. Empty array when no data available. |
 | > date | String | Trading date. Unix timestamp in milliseconds. |
-| > origVol | String | Daily trading volume before weighting. `null` when unavailable. |
-| > origShare | String | Daily market share as a decimal fraction. `null` when unavailable. |
-| > adjVol | String | Adjusted daily trading volume. `null` when unavailable. |
-| > adjShare | String | Adjusted daily market share as a decimal fraction. `null` when unavailable. |
+| > origVol | String | Daily unadjusted trading volume. Used for GLP-A and for Expiry Futures & Nitro. `null` when unavailable. |
+| > origShare | String | Daily unadjusted market share as a decimal fraction. Used for GLP-A and for Expiry Futures & Nitro. `null` when unavailable. |
+| > adjVol | String | Daily weighted Type B trading volume. Used for GLP-B Spot / Perpetuals. `null` when unavailable. |
+| > adjShare | String | Daily adjusted share as a decimal fraction. Used for GLP-B Spot / Perpetuals. Adjusted share = weighted Type B volume ÷ (platform Type B pool volume − GLP-A Tier 1 participants' volume in that pool). `null` when unavailable. |
 | > accOrigVol | String | Week-to-date trading volume before weighting. `null` when unavailable. |
 | > accOrigShare | String | Week-to-date market share as a decimal fraction. `null` when unavailable. |
 | > accAdjVol | String | Adjusted week-to-date trading volume. `null` when unavailable. |

@@ -149,7 +149,7 @@ newSz<br>
 | data       | Array of objects   | 包含结果的对象数组              |
 | > ordId      | String   | 订单ID                        |
 | > clOrdId    | String   | 用户自定义ID                  |
-| > ts    | String  | 订单创建时间，Unix时间戳的毫秒数格式，如 `1597026383085`。与订单频道中的 `cTime` 相同。  |
+| > ts    | String  | 改单时间，Unix时间戳的毫秒数格式，如 `1597026383085`。  |
 | > reqId      | String   | 用户自定义修改事件ID          |
 | > sCode      | String   | 事件执行结果的code，0代表成功 |
 | > sMsg       | String   | 事件执行失败时的msg           |

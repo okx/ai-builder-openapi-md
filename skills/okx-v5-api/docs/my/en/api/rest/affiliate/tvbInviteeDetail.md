@@ -30,12 +30,15 @@ GET /api/v5/affiliate/tvb/invitee/detail?uid=855082962927686909
 
 | **Parameter** | **Type** | **Required** | **Description** |
 | :------------ | :------- | :----------- | :-------------- |
-| uid           | String   | Yes          | The invitee's UID. |
+| uid           | String   | Yes          | The invitee's UID. Must be a single positive numeric UID. |
 
 Single-invitee lookup by `uid`; no time-window parameters.<br>
-No per-invitee bonus is exposed — only trading volume, eligible volume, and deposit. Bonus is never attributed to an individual invitee (surfaced only at the affiliate-total and per-fee-tier level).<br>
+No per-invitee bonus is returned. Bonus is available only at the affiliate-total and per-fee-tier level.<br>
 `validDepAmt` is masked to `""` for callers lacking the deposit-view permission.<br>
-An invalid or unresolvable `uid` returns HTTP 200 with a non-zero business code and empty `data` — it does not reveal whether the UID exists.
+A missing `uid`, or a value that is not a single positive numeric UID, is rejected as a parameter error.<br>
+A well-formed `uid` that cannot be resolved, or that is not an invitee you are allowed to view, returns HTTP 200 with a non-zero business code and empty `data` — it does not reveal whether the UID exists.<br>
+A metric field that is not visible to the caller is returned as `""`; a visible zero is still returned as a numeric string representing zero.<br>
+Query parameters other than `uid` are rejected as a parameter error.
 
 > Response Example
 
@@ -57,7 +60,14 @@ An invalid or unresolvable `uid` returns HTTP 200 with a non-zero business code 
             "level": "Regular User",
             "validVol": "12500.00",
             "eligibleVol": "9800.00",
-            "validDepAmt": "1420.11"
+            "validDepAmt": "1420.11",
+            "inviteeSiteDC": "2",
+            "firstDepositTime": "1782302425000",
+            "wdAmt": "",
+            "assetRangeLower": "",
+            "assetRangeUpper": "",
+            "feeTierLevel": "0",
+            "channelNote": "Instagram campaign"
         }
     ]
 }
@@ -73,10 +83,17 @@ An invalid or unresolvable `uid` returns HTTP 200 with a non-zero business code 
 | country        | String   | Invitee's country / region. |
 | kycStatus      | String   | KYC status.<br>`unknown`<br>`unverified`<br>`verified`<br>`video_verified`<br>Returns `""` when compliance info is unavailable. |
 | kycTime        | String   | KYC verification time, Unix timestamp in millisecond format. Returns `""` when not verified. |
-| affiliateCode  | String   | The affiliate invite code the invitee registered via. |
+| affiliateCode  | String   | Name of the invitee's attributed invite channel. Falls back to the channel ID when the channel name is unavailable; returns `""` when the invitee has no attributed channel. This is not a fixed invite code and not the affiliate's note. |
 | note           | String   | Affiliate's private note/remark on this invitee. Returns `""` when none. |
-| firstTradeTime | String   | The invitee's first trade time after the relationship was established, Unix timestamp in millisecond format. Returns `""` when the invitee has not traded. |
-| level          | String   | Invitee's trading fee tier display name, e.g. `Regular User`, `VIP 1`–`VIP 9`. |
+| firstTradeTime | String   | The invitee's first trade time after the relationship was established, Unix timestamp in millisecond format. Returns `""` when the invitee has not traded or the field is not visible to the caller. |
+| level          | String   | Invitee's trading fee tier display name, e.g. `Regular User`, `VIP 1`–`VIP 9`. Resolved by the same rule as the `level` of the invitee list rows, from the invitee's cumulative (`total`) TVB data; returns `Regular User` when there is no TVB data for the invitee. |
 | validVol       | String   | Invitee's total trading volume, unit in `USDC`. | TVB only |
 | eligibleVol    | String   | Eligible trading volume — the subset that generates the bonus, unit in `USDC`. | TVB only |
 | validDepAmt    | String   | Invitee's total deposit, unit in `USDC`. Returns `""` for callers without deposit-view permission (masked). | CPS+TVB both |
+| inviteeSiteDC  | String   | Invitee's account region.<br>`1`: HK<br>`2`: EU<br>`3`: US |
+| firstDepositTime | String | First deposit time, Unix timestamp in millisecond format. Returns `""` when there is no deposit or the field is not visible to the caller. |
+| wdAmt          | String   | Invitee's total withdrawal amount, in `USDC`. Returns `""` unless the caller has both the withdrawal-view and the asset-view permissions. |
+| assetRangeLower | String  | Lower bound of the invitee's asset range, in `USDC`. This is a range bucket, not an exact balance. Returns `""` for callers without the asset-view permission. |
+| assetRangeUpper | String  | Upper bound of the invitee's asset range, in `USDC`. This is a range bucket, not an exact balance. `-1` means the highest bucket has no upper bound; in this case, `assetRangeLower` is `1000000`. Returns `""` for callers without the asset-view permission. |
+| feeTierLevel   | String   | Fee-tier code paired with `level`.<br>`0`: Regular<br>`10`–`18`: VIP 1–VIP 9 |
+| channelNote    | String   | Note of the invitee's attributed invite channel. Separate from `note`; returns `""` when there is no attributed channel or the channel has no note. |

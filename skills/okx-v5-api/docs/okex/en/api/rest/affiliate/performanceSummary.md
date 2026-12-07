@@ -35,8 +35,10 @@ GET /api/v5/affiliate/performance/summary?periodType=total
 | end           | String   | Conditional  | Custom stats-window end, Unix timestamp in millisecond format. Required when `periodType=custom`, together with `begin`. Inclusive. |
 
 When `periodType=custom`, supply both `begin` and `end`. Supplying only one returns `50014`.<br>
-For all other `periodType` values, server-defined windows are used and any `begin` / `end` passed alongside are ignored.<br>
+For all other `periodType` values, server-defined windows are used; passing `begin` or `end` together with an explicit non-`custom` `periodType` is rejected as a parameter error.<br>
 `periodType` / `begin` / `end` filter the statistics window for all summary fields (`inviteeCnt`, `depAmt`, `details.*`). `uTime` always reflects the latest data snapshot regardless of the window.
+
+Query parameters not listed above are rejected as a parameter error.
 
 > Response Example
 

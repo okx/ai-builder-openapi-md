@@ -84,8 +84,8 @@ print(result)
 | **Parameter** | **Type** | **Description**          |
 | :------------ | :------- | :----------------------- |
 | instId        | String   | Instrument ID            |
-| availBuy      | String   | Maximum available balance/equity to buy  |
-| availSell     | String   | Maximum available balance/equity to sell |
+| availBuy      | String   | Maximum available balance/equity to buy.<br>In long/short position mode, the position tier limit uses the long-side remaining for `FUTURES`/`SWAP`  |
+| availSell     | String   | Maximum available balance/equity to sell.<br>In long/short position mode, the position tier limit uses the short-side remaining for `FUTURES`/`SWAP` |
 
 <aside class="notice">
 In the case of SPOT/MARGIN, availBuy is in the quote currency, and availSell is in the base currency.<br>

@@ -88,7 +88,7 @@ print(result)
 | data           | Array of objects | Array of objects contains the response results |
 | > ordId        | String   | Order ID                        |
 | > clOrdId      | String   | Client Order ID as assigned by the client              |
-| > ts    | String  | Order creation time. Unix timestamp format in milliseconds, e.g. `1597026383085`. Equivalent to `cTime` in the order channel. |
+| > ts    | String  | Cancellation time. Unix timestamp format in milliseconds, e.g. `1597026383085`. |
 | > sCode        | String   | The code of the event execution result, `0` means success. |
 | > sMsg         | String   | Rejection message if the request is unsuccessful.         |
 | inTime         | String | Timestamp at REST gateway when the request is received, Unix timestamp format in microseconds, e.g. `1597026383085123` <br>The time is recorded after authentication. |
